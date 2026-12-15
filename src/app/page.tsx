@@ -83,7 +83,7 @@ export default async function HomePage() {
           <span className="rank-step">{String(index + 1).padStart(2, "0")}</span><strong>{rank.name}</strong><span>{rank.xp.toLocaleString()} XP</span>
         </Reveal>)}</ol>
       </Reveal>
-      <Reveal as="article" delay={0.12} id="credit-system" className="content-panel"><ShieldCheck className="accent" size={29} /><h2>Mission Points</h2>
+      <Reveal as="article" delay={0.12} id="points-system" className="content-panel"><ShieldCheck className="accent" size={29} /><h2>Mission Points</h2>
         <p>Choose the exact operation you want to play. Every premium case shows its fixed price and objectives before you unlock it. No subscriptions, no random rewards, no cash value.</p><StoreLink />
       </Reveal>
     </section>

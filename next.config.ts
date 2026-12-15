@@ -9,6 +9,10 @@ const config: NextConfig = {
   async redirects() {
     return [
       { source: "/dashboard/missions/:path*", destination: "/hq/operations/:path*", permanent: true },
+      { source: "/dashboard/wallet/:path*", destination: "/hq/points/:path*", permanent: true },
+      { source: "/hq/wallet/:path*", destination: "/hq/points/:path*", permanent: true },
+      { source: "/admin/wallets", destination: "/admin/points-accounts", permanent: true },
+      { source: "/admin/credit-packages", destination: "/admin/points-pricing", permanent: true },
       { source: "/dashboard/:path*", destination: "/hq/:path*", permanent: true },
       { source: "/missions/:path*", destination: "/operations/:path*", permanent: true },
       { source: "/pricing", destination: "/points", permanent: true },

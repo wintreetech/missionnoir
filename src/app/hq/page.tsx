@@ -24,7 +24,7 @@ export default async function Headquarters() {
       <progress className="game-progress" max={nextRank ? nextRank.xp - previousRank.xp : 1} value={nextRank ? xp - previousRank.xp : 1} aria-label="Progress to next rank" />
       <span className="muted small">{nextRank ? `${nextRank.xp - xp} XP to promotion` : `${xp.toLocaleString()} XP`}</span>
     </div>
-    <div className="stat-grid"><Link className="stat" href="/hq/wallet"><strong>{Math.max(0, wallet?.balance ?? 0)}</strong> Points Balance</Link>
+    <div className="stat-grid"><Link className="stat" href="/hq/points"><strong>{Math.max(0, wallet?.balance ?? 0)}</strong> Points Balance</Link>
       <Link className="stat" href="/hq/operations"><strong>{active.length}</strong> Active operations</Link>
       <Link className="stat" href="#completed-operations"><strong>{completed.length}</strong> Completed operations</Link></div>
     {active[0] && <div className="continue-card stack">

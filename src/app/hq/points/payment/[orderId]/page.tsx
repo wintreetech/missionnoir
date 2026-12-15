@@ -35,7 +35,7 @@ export default async function PaymentPage({ params, searchParams }: { params: Pr
       <h3><Icon className="accent inline mr-2" size={23} /> {pointsOrderLabel(order.packageName)} · {money(order.amountMinor, order.currency)} {order.currency}</h3>
       <p className="monospaced small">{order.reference}</p>
       <div className="actions-row">
-        <Link href="/hq/wallet" className={buttonVariants({ variant: "outline" })}>Return to Points Account</Link>
+        <Link href="/hq/points" className={buttonVariants({ variant: "outline" })}>Return to Points Account</Link>
         {order.paymentId && <ActionButton label="Check payment status" endpoint={`/api/payments/status/${order.reference}`} payload={{}} />}
         {order.status === "pending" && !exited && <Link href={`?view=cancelled`} className={buttonVariants({ variant: "ghost" })}>I closed checkout</Link>}
       </div>

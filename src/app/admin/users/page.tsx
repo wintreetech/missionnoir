@@ -25,7 +25,7 @@ export default async function AdminUsers({ searchParams }: { searchParams: Promi
       user.email, codenames.get(String(user._id)) || "—", user.role,
       user.disabled ? "Suspended" : user.emailVerified ? "Verified" : "Unverified", timeLabel(user.createdAt),
       <div className="actions-row" key={String(user._id)}>
-        <Link href={`/admin/wallets?user=${user._id}`}>Adjust Points</Link>
+        <Link href={`/admin/points-accounts?user=${user._id}`}>Adjust Points</Link>
         {user.role === "USER" && <ActionButton label={user.disabled ? "Reactivate" : "Suspend"} endpoint="admin-user"
           payload={{ id: String(user._id), disabled: !user.disabled }} confirm={user.disabled ? undefined : `Suspend ${user.email}?`} />}
       </div>,

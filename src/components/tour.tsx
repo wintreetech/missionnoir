@@ -14,7 +14,7 @@ const steps = [
   { target: "operations-map", title: "Operations map", text: "Select an operation marker to inspect a case. The campaign screen shows its difficulty, objectives, and access status." },
   { target: "free-training", title: "Free training", text: "Practice in Agent Initiation Protocol or go directly into Operation First Signal. Both are free and playable as a guest." },
   { target: "mission-briefing", title: "Mission briefing", text: "Read the case briefing, examine evidence, and submit solutions. Each mission reveals its story one stage at a time." },
-  { target: "credit-system", title: "Points system", text: "Each premium operation has a fixed price in Points. Unlocking it adds that specific operation to your headquarters." },
+  { target: "points-system", title: "Points system", text: "Each premium operation has a fixed price in Points. Unlocking it adds that specific operation to your headquarters." },
   { target: "agent-progression", title: "Agent profile", text: "Your headquarters keeps your codename, identity, progress, XP, and cosmetic achievements in one place." },
   { target: "first-operation", title: "Begin your first operation", text: "An intercepted message is waiting at the relay. Follow it to the rendezvous in your first playable operation." },
 ];

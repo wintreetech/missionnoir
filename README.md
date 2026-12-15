@@ -1,6 +1,6 @@
 # Mission Noir — Secret Mission Club
 
-Mission Noir is an original, browser-based spy puzzle game operated by HARDOVIK RECOIL LTD. The Operations Nexus lobby links to a seven-step website tour, an interactive campaign map, five-module Agent Initiation Protocol, and the three-stage Operation First Signal demo. Visitors can play both guest experiences without an account. Recruit accounts have a mission archive, experience and badges, and a Points Account for premium missions. Customers choose a USD or EUR top-up between 5 and 500 in steps of 5. The default rate is 5 Points per dollar or euro. Administrators can set the two rates independently under Points pricing.
+Mission Noir is an original, browser-based spy puzzle game operated by HARDOVIK RECOIL LTD. The Operations Nexus lobby links to a seven-step website tour, an interactive campaign map, five-module Agent Initiation Protocol, and the three-stage Operation First Signal demo. Visitors can play both guest experiences without an account. Recruit accounts have a mission archive, experience and badges, and a Points Account for premium missions. Customers select a Points quantity and see its total cost in USD or EUR before checkout. Supported order totals run from 5 to 500 in the selected currency, in increments of 5. The default rate is 5 Points per dollar or euro. Administrators can set the two rates independently under Points pricing.
 
 ## Run locally
 

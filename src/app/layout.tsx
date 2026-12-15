@@ -5,7 +5,7 @@ import "@fontsource/chakra-petch/700.css";
 import "./globals.css";
 import "./nexus.css";
 import "./cinematic.css";
-import "./credit-store.css";
+import "./points-store.css";
 import "./cookie-notice.css";
 import "./live-chat.css";
 import { currentAgent } from "@/auth";

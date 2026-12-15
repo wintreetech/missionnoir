@@ -4,7 +4,7 @@ import { receiveCallback } from "./payments";
 import { readBody, siteUrl } from "./security";
 
 export function paymentReturn(reference: string) {
-  const path = /^a6e17a017[a-f0-9]{55}$/.test(reference) ? `/hq/wallet/payment/${reference}` : "/hq/wallet";
+  const path = /^a6e17a017[a-f0-9]{55}$/.test(reference) ? `/hq/points/payment/${reference}` : "/hq/points";
   const url = new URL(path, siteUrl());
   return NextResponse.redirect(url, { status: 303, headers: { "Cache-Control": "no-store" } });
 }

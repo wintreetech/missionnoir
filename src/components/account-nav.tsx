@@ -6,15 +6,15 @@ import { Archive, Award, Coins, History, LayoutGrid, LogOut, Settings2, Shield, 
 
 const player = [
   { href: "/hq", label: "Headquarters", icon: LayoutGrid }, { href: "/hq/operations", label: "My operations", icon: Archive },
-  { href: "/hq/wallet", label: "Points Account", icon: Coins },
-  { href: "/hq/wallet/history", label: "Points History", icon: History },
+  { href: "/hq/points", label: "Points Account", icon: Coins },
+  { href: "/hq/points/history", label: "Points History", icon: History },
   { href: "/hq/achievements", label: "Achievements", icon: Award },
   { href: "/hq/profile", label: "Agent profile", icon: UserRound },
   { href: "/hq/settings", label: "Settings", icon: Settings2 },
 ];
 const administration = [
   ["/admin", "Overview"], ["/admin/users", "Users"], ["/admin/operations", "Missions"], ["/admin/payments", "Payments"],
-  ["/admin/orders", "Orders"], ["/admin/wallets", "Points Accounts"], ["/admin/credit-packages", "Points pricing"],
+  ["/admin/orders", "Orders"], ["/admin/points-accounts", "Points Accounts"], ["/admin/points-pricing", "Points pricing"],
   ["/admin/analytics", "Analytics"], ["/admin/support", "Support"], ["/admin/settings", "Settings"], ["/admin/audit-logs", "Audit logs"],
 ].map(([href, label]) => ({ href, label, icon: Shield }));
 

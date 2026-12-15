@@ -1,5 +1,12 @@
 # Release verification
 
+## Points Store and account URL update
+
+- All 44 Vitest tests passed with the isolated MongoDB replica set. ESLint and the production TypeScript build passed.
+- All 13 browser tests passed, covering USD and EUR quotes, keyboard controls, preset selection, mobile layout, a currency change with different Points rates, and the Points adjustment flow.
+- The standalone package started on Linux x64 with Node.js 24.23.0 and glibc 2.28. The packaged store displayed a Points quantity and payment total. The old store, account and admin routes redirected, preserved query parameters, and the hosted return routed to the Points payment page.
+- Testing used an isolated environment and a fixture payment reference. No live purchase was submitted.
+
 ## Outgoing email and admin Points update
 
 | Check | Result |

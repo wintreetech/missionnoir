@@ -2,13 +2,13 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { BookOpenText, Coins, Crosshair, Fingerprint, House, LogIn, Menu, Radar, UserRound, Wallet, X } from "lucide-react";
+import { BookOpenText, Coins, Crosshair, Fingerprint, House, LogIn, Menu, Radar, UserRound, X } from "lucide-react";
 import { useRef } from "react";
 import { activeHref } from "@/components/nav-dock";
 
 const icons: Record<string, typeof House> = {
   "/": House, "/operations": Radar, "/how-to-play": BookOpenText, "/points": Coins, "/hq": Fingerprint,
-  "/tour": Crosshair, "/login": LogIn, "/signup": Fingerprint, "/hq/wallet": Wallet, "/hq/profile": UserRound,
+  "/tour": Crosshair, "/login": LogIn, "/signup": Fingerprint, "/hq/points": Coins, "/hq/profile": UserRound,
 };
 
 export function MobileNav({ links }: { links: { href: string; label: string }[] }) {

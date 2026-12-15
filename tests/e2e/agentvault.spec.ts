@@ -21,22 +21,32 @@ test("public site, mission details, responsive layout, and the Points slider in 
   await expect(page).toHaveURL(/\/operations\/the-missing-agent$/);
   await expect(page.getByRole("heading", { name: "The Missing Agent", level: 1 })).toBeVisible();
   await expect(page.getByText("20 Points", { exact: true })).toBeVisible();
-  await page.goto("/points");
+  await page.goto("/credits");
+  await expect(page).toHaveURL(/\/points$/);
   await expect(page).toHaveTitle(/Mission Noir/);
   const store = page.getByRole("form", { name: "Purchase Points" });
-  const slider = store.getByRole("slider", { name: "Purchase amount" });
-  await expect(slider).toHaveAttribute("aria-valuetext", "$25.00 USD");
-  await expect(store.getByText("125", { exact: true })).toBeVisible();
+  const summary = store.getByRole("region", { name: "Purchase summary" });
+  const slider = store.getByRole("slider", { name: "Points to purchase" });
+  await expect(summary.getByText("Points selected")).toBeVisible();
+  await expect(summary.getByText("Total to pay")).toBeVisible();
+  await expect(store.getByText("You choose")).toHaveCount(0);
+  await expect(slider).toHaveAttribute("aria-valuetext", "125 Points");
+  await expect(summary).toContainText(/\$25\.00\s*USD/);
   await store.getByLabel("Payment currency").selectOption("EUR");
-  await expect(slider).toHaveAttribute("aria-valuetext", "€25.00 EUR");
-  await store.getByRole("button", { name: "€50", exact: true }).click();
-  await expect(store.getByText("250", { exact: true })).toBeVisible();
+  await expect(slider).toHaveAttribute("aria-valuetext", "125 Points");
+  await expect(summary).toContainText(/\u20ac25\.00\s*EUR/);
+  await store.getByRole("button", { name: "250 Points", exact: true }).click();
+  await expect(slider).toHaveAttribute("aria-valuetext", "250 Points");
+  await expect(summary).toContainText(/\u20ac50\.00\s*EUR/);
   await slider.press("Home");
-  await expect(slider).toHaveAttribute("aria-valuetext", "€5.00 EUR");
+  await expect(slider).toHaveAttribute("aria-valuetext", "25 Points");
+  await expect(summary).toContainText(/\u20ac5\.00\s*EUR/);
   await slider.press("ArrowRight");
-  await expect(slider).toHaveAttribute("aria-valuetext", "€10.00 EUR");
+  await expect(slider).toHaveAttribute("aria-valuetext", "50 Points");
+  await expect(summary).toContainText(/\u20ac10\.00\s*EUR/);
   await slider.press("End");
-  await expect(store.getByText("2,500", { exact: true })).toBeVisible();
+  await expect(slider).toHaveAttribute("aria-valuetext", "2,500 Points");
+  await expect(summary).toContainText(/\u20ac500\.00\s*EUR/);
   await expect(page.getByRole("contentinfo").getByText("17610517", { exact: true })).toBeVisible();
   await expect(page.getByRole("contentinfo").getByText("INTERNATIONAL HOUSE", { exact: true })).toBeVisible();
   await expect(page.getByRole("img", { name: /^(Visa|Mastercard)$/ })).toHaveCount(0);
@@ -145,10 +155,11 @@ test("administrator can inspect missions, edit Points pricing, and save a site a
   const store = page.getByRole("form", { name: "Purchase Points" });
   await expect(store.getByText("150", { exact: true })).toBeVisible();
   await store.getByLabel("Payment currency").selectOption("EUR");
-  await expect(store.getByText("125", { exact: true })).toBeVisible();
+  await expect(store.getByRole("slider", { name: "Points to purchase" })).toHaveAttribute("aria-valuetext", "150 Points");
+  await expect(store.getByRole("region", { name: "Purchase summary" })).toContainText(/\u20ac30\.00\s*EUR/);
 });
 
-test("unlocks and completes a premium case with an audited wallet adjustment", async ({ page, browser }) => {
+test("unlocks and completes a premium case with an audited Points adjustment", async ({ page, browser }) => {
   test.skip(!process.env.TEST_MONGODB_URI, "Set TEST_MONGODB_URI to a replica set.");
   const email = "premium-agent@agentvault.test";
   const password = "premium-training-password";
@@ -168,7 +179,7 @@ test("unlocks and completes a premium case with an audited wallet adjustment", a
   await control.getByRole("button", { name: "Search users" }).click();
   await control.getByRole("row", { name: /premium-agent@agentvault/ }).getByRole("link", { name: "Adjust Points" }).click();
   await control.getByLabel("Points change").fill("40");
-  await control.getByLabel("Reason").fill("Playwright test wallet adjustment.");
+  await control.getByLabel("Reason").fill("Playwright test Points adjustment.");
   control.once("dialog", dialog => dialog.accept());
   await control.getByRole("button", { name: "Apply adjustment" }).click();
   await expect(control.getByText("Adjustment entered in the ledger.")).toBeVisible();
@@ -201,7 +212,8 @@ test("unlocks and completes a premium case with an audited wallet adjustment", a
   await expect(page.getByText("OPERATION REPLAY", { exact: true })).toBeVisible();
   await page.goto("/hq/achievements");
   await expect(page.getByText("Field Tracker", { exact: true })).toBeVisible();
-  await page.goto("/hq/wallet/history");
+  await page.goto("/hq/wallet/history?page=1");
+  await expect(page).toHaveURL(/\/hq\/points\/history\?page=1$/);
   await expect(page.getByRole("row", { name: /MISSION The Missing Agent -20 20/ })).toBeVisible();
 });
 

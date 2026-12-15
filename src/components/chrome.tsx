@@ -27,7 +27,7 @@ export function Header({ account }: { account?: { codename: string; balance: num
     <div className="nav-account">
       <Link href="/tour" aria-label="Website tour" data-tip="Website tour" className="nav-icon"><Crosshair size={18} /></Link>
       {account ? <>
-        <Link href="/hq/wallet" className="nav-chip" data-tip="Points Account" aria-label={`Points Account, ${account.balance} Points`}><Coins size={16} /> {account.balance}</Link>
+        <Link href="/hq/points" className="nav-chip" data-tip="Points Account" aria-label={`Points Account, ${account.balance} Points`}><Coins size={16} /> {account.balance}</Link>
         <Link href="/hq/profile" className="nav-icon nav-avatar" data-tip={account.codename} aria-label={`Agent profile, ${account.codename}`}>
           <AgentAvatar avatar={account.avatar} size={18} />
         </Link>
@@ -37,7 +37,7 @@ export function Header({ account }: { account?: { codename: string; balance: num
       </>}
     </div>
     <MobileNav links={[...mainLinks, { href: "/tour", label: "Website tour" }, ...(account
-      ? [{ href: "/hq/wallet", label: `Points Account · ${account.balance} Points` }, { href: "/hq/profile", label: "Agent profile" }]
+      ? [{ href: "/hq/points", label: `Points Account · ${account.balance} Points` }, { href: "/hq/profile", label: "Agent profile" }]
       : [{ href: "/login", label: "Sign In" }, { href: "/signup", label: "Enlist" }])]} />
   </div></HeaderShell>;
 }

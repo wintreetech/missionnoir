@@ -26,7 +26,7 @@ export async function AdminPayments({ ledger, selection }: { ledger: boolean; se
       {Boolean(selected.unrecoveredCredits) && <p className="notice">{selected.unrecoveredCredits} Points unavailable for reversal. The payment requires manual review.</p>}
       <p>{selected.verifiedAt ? `Last verified ${timeLabel(selected.verifiedAt)}` : "Awaiting verification"}</p>
       <div className="actions-row">
-        <Link className="accent" href={`/admin/wallets?user=${selected.userId}`}>Open owner Points Account</Link>
+        <Link className="accent" href={`/admin/points-accounts?user=${selected.userId}`}>Open owner Points Account</Link>
         {selected.paymentId && <ActionButton label="Run provider inquiry" endpoint="admin-reconcile" payload={{ id: String(selected._id) }} />}
       </div>
     </div>}
